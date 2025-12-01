@@ -2,77 +2,72 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Article;
-use App\Models\User;
+use Illuminate\Http\Request;
 
 class ArticlesController extends Controller
 {
-    public function test()
-{
-    // $articles = Article::all(); // Todos
-    
+    // Mostrar todos los artículos
+    public function index()
+    {
+        $articles = Article::all();
+        return view('articles.index', compact('articles'));
+    }
 
-    $article = Article::find(1); 
-    // if (($articles==null)) {
-    //     return "Artículo no encontrado.";
-    // }
+    // Mostrar un artículo por ID
+    public function show($id)
+    {
+        $article = Article::findOrFail($id);
+        return view('articles.show', compact('article'));
+    }
 
-    // dd($articles);
-    return view ("articles.show", compact('article'));// Uno por id
-    // $oneArticleFail = Article::findOrFail(9999); // Fallaría
+    // Mostrar formulario de creación
+    public function create()
+    {
+        return view('articles.create');
+    }
 
-    $filtered = Article::where('id', '>', 1)->get();
-
-    $limited = Article::where('id', '>', 1)->take(1)->get();
-
-    $maxId = Article::max('id');
-
-    
-}
-
-        public function index()
-        {
-            // Recuperar todos los artículos
-            $articles = Article::all();
-
-            // Pasarlos a la vista
-            return view('articles.index', compact('articles'));
-        }
-
-        public function show($id)
-        {
-            // Buscar artículo por su id
-            $article = Article::findOrFail($id);
-
-            // Pasarlo a la vista
-            return view('articles.show', compact('article'));
-        }
-        public function create()
-        {
-            return view('articles.create');
-        }
-        public function store(Request $request)
-        {
-        // 1. Validación
-        $validated = $request->validate([
+    // Guardar artículo nuevo
+    public function store(Request $request)
+    {
+        // Validación
+        $request->validate([
             'title' => 'required|min:3|max:255',
             'body'  => 'required|min:5',
-            'date'  => 'required|date'
+            'date'  => 'required|date',
         ]);
 
-        // 2. Guardar nuevo artículo
+        // Crear artículo
         $article = new Article();
-        $article->title = $validated['title'];
-        $article->body  = $validated['body'];
-        $article->date  = $validated['date'];
-        $article->user_id = 1; // fijo por ahora
+        $article->title   = $request->title;
+        $article->body    = $request->body;
+        $article->date    = $request->date;
+        $article->user_id = 1;  // usuario fijo por ahora
+
         $article->save();
 
-        // 3. Redirección con mensaje
+        // Redirigir con mensaje
         return redirect()
             ->route('articles.index')
             ->with('success', 'Artículo creado correctamente.');
+    }
+    public function destroy($id)
+    {
+        // Buscar artículo
+        $article = Article::find($id);
+
+        if (!$article) {
+            return redirect()
+                ->route('articles.index')
+                ->with('error', 'El artículo no existe.');
         }
 
+        // Eliminar artículo
+        $article->delete();
+
+        // Redirigir con mensaje de éxito
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Artículo borrado correctamente.');
+    }
 }
