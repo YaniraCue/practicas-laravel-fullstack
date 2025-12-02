@@ -14,6 +14,13 @@ class ArticlesController extends Controller
         return view('articles.index', compact('articles'));
     }
 
+
+  // Mostrar formulario de creación
+    public function create()
+    {
+        return view('articles.create');
+    }
+
     // Mostrar un artículo por ID
     public function show($id)
     {
@@ -21,11 +28,7 @@ class ArticlesController extends Controller
         return view('articles.show', compact('article'));
     }
 
-    // Mostrar formulario de creación
-    public function create()
-    {
-        return view('articles.create');
-    }
+  
 
     // Guardar artículo nuevo
     public function store(Request $request)
@@ -69,5 +72,10 @@ class ArticlesController extends Controller
         return redirect()
             ->route('articles.index')
             ->with('success', 'Artículo borrado correctamente.');
+    }
+    public function test()
+    {
+        $articles = Article::all();
+        return view('articles.test', compact('articles'));
     }
 }
