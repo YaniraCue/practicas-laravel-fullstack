@@ -1,10 +1,10 @@
-# CRUD de Artículos con Laravel (Prácticas 4–10)
+# CRUD de Artículos con Laravel
 
 Este proyecto corresponde a la materia de Desarrollo web Fullstack.
 Durante varias actividades se ha desarrollado una aplicación web donde los usuarios pueden registrarse, iniciar sesión y gestionar sus propios artículos.
 El proyecto se ha ido construyendo paso a paso siguiendo las prácticas 1 a 10 propuestas en clase.
 
-## 🧰 Tecnologías utilizadas
+## Tecnologías utilizadas
 
 - **Laravel**
 - **Laravel Breeze** (autenticación)
@@ -14,32 +14,15 @@ El proyecto se ha ido construyendo paso a paso siguiendo las prácticas 1 a 10 p
 - **Tailwind CSS** (Breeze)
 - **Git y GitHub**
 
-## 1. Para clonar el repositorio 
-git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-cd TU_REPOSITORIO
-## 2. Instalar dependencias de PHP
-composer install
-## 3. Instalar dependencias de frontend
-npm install
-## 4. Configurar el archivo .env
-Copiar el archivo de ejemplo y configurar la base de datos: cp .env.example .env
-Generar la clave de la aplicación: php artisan key:generate
-## 5. Ejecutar migraciones
-php artisan migrate
-## 6. Arrancar la aplicación
+
+## Para arrancar la aplicación
 Abrir dos terminales:
 Terminal 1 (backend): php artisan serve
 Terminal 2 (frontend): npm run dev
 La aplicación estará disponible en: http://localhost:8000
 
 
-# ✍️ Blog Sencillo con Laravel
-
-Este proyecto es una aplicación web de blog simple construida con el framework **Laravel**.
-
----
-
-## 🔐 Autenticación y Autorización
+##  Autenticación y Autorización
 
 La aplicación utiliza **Laravel Breeze** para gestionar las funcionalidades de autenticación básicas.
 
@@ -52,20 +35,6 @@ La aplicación utiliza **Laravel Breeze** para gestionar las funcionalidades de 
 * Pueden **crear nuevos artículos**.
 * Pueden **editar y borrar solo sus propios artículos**.
 * Acceden directamente al **listado de sus artículos** tras el inicio de sesión.
-
----
-
-## 📚 Funcionalidades Principales
-
-* **Listado de artículos** (general y por usuario).
-* **Vista de detalle** de cada artículo.
-* **Alta de nuevos artículos** (Create).
-* **Edición de artículos** (Update - solo del usuario autenticado).
-* **Borrado de artículos** (Delete) con confirmación.
-* **Asociación de artículos a usuarios** (Relación 1:N).
-* **Mensajes de _feedback_** al usuario (sesiones flash).
-* **Layout maestro** reutilizado en todas las vistas (`@extends`, `@section`).
-
 ---
 
 ## 🧪 Prácticas Realizadas (Bitácora de Desarrollo)
