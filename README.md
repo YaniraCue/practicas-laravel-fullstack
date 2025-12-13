@@ -1,64 +1,147 @@
+# CRUD de Artículos con Laravel (Prácticas 4–10)
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Este proyecto corresponde a la materia de Desarrollo web Fullstack.
+Durante varias actividades se ha desarrollado una aplicación web donde los usuarios pueden registrarse, iniciar sesión y gestionar sus propios artículos.
+El proyecto se ha ido construyendo paso a paso siguiendo las prácticas 1 a 10 propuestas en clase.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 🧰 Tecnologías utilizadas
 
-## About Laravel
+- **Laravel**
+- **Laravel Breeze** (autenticación)
+- **Blade** (vistas)
+- **Eloquent ORM**
+- **MySQL / MariaDB**
+- **Tailwind CSS** (Breeze)
+- **Git y GitHub**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Para clonar el repositorio 
+git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+cd TU_REPOSITORIO
+## 2. Instalar dependencias de PHP
+composer install
+## 3. Instalar dependencias de frontend
+npm install
+## 4. Configurar el archivo .env
+Copiar el archivo de ejemplo y configurar la base de datos: cp .env.example .env
+Generar la clave de la aplicación: php artisan key:generate
+## 5. Ejecutar migraciones
+php artisan migrate
+## 6. Arrancar la aplicación
+Abrir dos terminales:
+Terminal 1 (backend): php artisan serve
+Terminal 2 (frontend): npm run dev
+La aplicación estará disponible en: http://localhost:8000
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# ✍️ Blog Sencillo con Laravel
 
-## Learning Laravel
+Este proyecto es una aplicación web de blog simple construida con el framework **Laravel**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🔐 Autenticación y Autorización
 
-## Laravel Sponsors
+La aplicación utiliza **Laravel Breeze** para gestionar las funcionalidades de autenticación básicas.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Usuarios No Autenticados (Invitados)
+* Pueden ver el **listado de todos los artículos**.
+* Pueden ver el **detalle de un artículo** específico.
+* Tienen acceso a las rutas de **Inicio de sesión (Login)** y **Registro**.
 
-### Premium Partners
+### Usuarios Autenticados
+* Pueden **crear nuevos artículos**.
+* Pueden **editar y borrar solo sus propios artículos**.
+* Acceden directamente al **listado de sus artículos** tras el inicio de sesión.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 📚 Funcionalidades Principales
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* **Listado de artículos** (general y por usuario).
+* **Vista de detalle** de cada artículo.
+* **Alta de nuevos artículos** (Create).
+* **Edición de artículos** (Update - solo del usuario autenticado).
+* **Borrado de artículos** (Delete) con confirmación.
+* **Asociación de artículos a usuarios** (Relación 1:N).
+* **Mensajes de _feedback_** al usuario (sesiones flash).
+* **Layout maestro** reutilizado en todas las vistas (`@extends`, `@section`).
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🧪 Prácticas Realizadas (Bitácora de Desarrollo)
 
-## Security Vulnerabilities
+Se realizaron 10 actividades clave para construir la aplicación paso a paso:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Actividad 1: Preparación del entorno
+* **Objetivo:** Familiarizarse con la estructura de Laravel y preparar la aplicación.
+* **Tareas:** Instalación de Laravel, configuración del archivo `.env`, ejecución del servidor, migraciones iniciales y exploración de la estructura del proyecto.
+* **Resultado:** Instalación limpia de Laravel funcionando correctamente.
 
-## License
+### Actividad 2: Primer “Hola Mundo”
+* **Objetivo:** Crear rutas, controladores y vistas básicas.
+* **Tareas:** Creación de rutas básicas en `routes/web.php`, creación del controlador `HolaController`, uso de parámetros en la URL y creación de vistas Blade simples.
+* **Resultado:** Primer controlador y vistas funcionales con paso de parámetros.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# practicas-laravel-fullstack
-Repositorio para las practivas realizadas en Laravel 12 de FullStack
+### Actividad 3: Plantillas y Blade
+* **Objetivo:** Aprender el uso de _layouts_ y vistas reutilizables.
+* **Tareas:** Creación de un **_layout_ maestro**, uso de directivas Blade (`@extends`, `@section`, `@yield`), y uso de condicionales y bucles.
+* **Resultado:** Vistas consistentes y estructuradas con Blade.
 
+### Actividad 4: Migraciones y Eloquent
+* **Objetivo:** Crear la base de datos y trabajar con el ORM Eloquent.
+* **Tareas:** Creación del modelo `Article`, uso del modelo `User`, migraciones de base de datos, _seeders_ básicos y consultas con Eloquent (`all`, `find`, `where`, etc.).
+* **Resultado:** Base de datos preparada y Eloquent funcionando correctamente.
+
+### Actividad 5: Mostrar todos los artículos
+* **Objetivo:** Mostrar el listado completo de artículos.
+* **Tareas:** Ruta `/articles`, método `index()` en el controlador y vista `articles/index.blade.php` con el listado de títulos y fechas.
+* **Resultado:** Vista principal del blog funcionando.
+
+### Actividad 6: Mostrar un artículo
+* **Objetivo:** Mostrar el detalle de un artículo específico.
+* **Tareas:** Ruta `/articles/{id}`, método `show($id)` y vista `articles/show.blade.php`.
+* **Resultado:** Navegación completa entre el listado y la vista de detalle.
+
+### Actividad 7: Alta de artículos
+* **Objetivo:** Implementar la creación de nuevos artículos.
+* **Tareas:** Rutas `articles.create` y `articles.store`, formulario de creación, **validación de datos**, mensajes de confirmación y asociación inicial de artículos.
+* **Resultado:** La aplicación permite añadir artículos con validación.
+
+### Actividad 8: Borrado de artículos
+* **Objetivo:** Implementar la eliminación de artículos.
+* **Tareas:** Ruta `articles.destroy`, método `destroy($id)`, confirmación previa al borrado y mensajes de éxito/error.
+* **Resultado:** Eliminación de artículos funcionando correctamente.
+
+### Actividad 9: Autenticación con Breeze
+* **Objetivo:** Añadir autenticación de usuarios al proyecto.
+* **Tareas:** Instalación de **Laravel Breeze**, registro y _login_ de usuarios, uso de directivas (`@auth`, `@guest`) y protección de rutas/controladores (`middleware`).
+* **Resultado:** Sistema de autenticación integrado en la aplicación.
+
+### Actividad 10: Pulido final
+* **Objetivo:** Consolidar la aplicación y probar el flujo completo.
+* **Tareas:** **Asociación real de artículos al usuario autenticado**, filtrado de artículos por usuario, **restricción para editar solo artículos propios**, reutilización de vistas para crear y editar, mejora visual con CSS y prueba del flujo completo.
+* **Resultado:** Aplicación funcional lista para extender.
+
+---
+
+## ⭐ Extras Implementados
+
+Además de los objetivos de las actividades, se incluyeron las siguientes mejoras:
+
+* **Asociación 1:N** de artículos a usuarios.
+* **Restricción de acceso** para que cada usuario solo pueda editar o borrar sus propios artículos.
+* **Validación de formularios** robusta.
+* **Mejora visual** de las vistas con CSS.
+* **Flujo completo de autenticación** (Login, Registro, Logout).
+
+---
+
+## ✅ Estado del Proyecto
+
+| Característica | Estado |
+| :--- | :--- |
+| CRUD completo de artículos | ✔ |
+| Autenticación y registro de usuarios | ✔ |
+| Restricciones de acceso implementadas | ✔ |
+| Uso de _layout_ maestro (Blade) | ✔ |
+| Código organizado y funcional | ✔ |
