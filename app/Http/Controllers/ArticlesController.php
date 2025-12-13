@@ -2,77 +2,124 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller; 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ArticlesController extends Controller
 {
-    // Mostrar todos los artículos
+    // Proteger TODAS las rutas excepto show (si lo quieres público, aunque en P10 debería ir protegido también)
+    public function __construct()
+    {
+        $this->middleware('auth')->except(['show']);
+    }
+
+
+    //  Mostrar SOLO artículos del usuario autenticado
     public function index()
     {
-        $articles = Article::all();
+        $articles = Article::where('user_id', Auth::id())
+                            ->orderBy('date', 'desc')
+                            ->get();
+
         return view('articles.index', compact('articles'));
     }
 
 
-  // Mostrar formulario de creación
+    //  Mostrar formulario de creación (reutiliza la misma vista que edición)
     public function create()
     {
-        return view('articles.create');
+        $article = new Article(); // objeto vacío para el formulario
+        return view('articles.form', compact('article'));
     }
 
-    // Mostrar un artículo por ID
+
+    //  Mostrar un artículo por ID — pero solo si pertenece al usuario
     public function show($id)
     {
-        $article = Article::findOrFail($id);
+        $article = Article::where('id', $id)
+                          ->where('user_id', Auth::id())
+                          ->firstOrFail();
+
         return view('articles.show', compact('article'));
     }
 
-  
 
-    // Guardar artículo nuevo
+    //  Guardar artículo nuevo
     public function store(Request $request)
     {
-        // Validación
         $request->validate([
             'title' => 'required|min:3|max:255',
             'body'  => 'required|min:5',
             'date'  => 'required|date',
         ]);
 
-        // Crear artículo
-        $article = new Article();
-        $article->title   = $request->title;
-        $article->body    = $request->body;
-        $article->date    = $request->date;
-        $article->user_id = 1;  // usuario fijo por ahora
+        Article::create([
+            'title' => $request->title,
+            'body'  => $request->body,
+            'date'  => $request->date,
+            'user_id' => Auth::id(),
+        ]);
 
-        $article->save();
-
-        // Redirigir con mensaje
         return redirect()
             ->route('articles.index')
             ->with('success', 'Artículo creado correctamente.');
     }
+
+
+    //  EDITAR — solo si el artículo pertenece al usuario
+    public function edit($id)
+    {
+        $article = Article::where('id', $id)
+                          ->where('user_id', Auth::id())
+                          ->firstOrFail();
+
+        return view('articles.form', compact('article'));
+    }
+
+
+    //  ACTUALIZAR — solo si pertenece al usuario
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required|min:3|max:255',
+            'body'  => 'required|min:5',
+            'date'  => 'required|date',
+        ]);
+
+        $article = Article::where('id', $id)
+                          ->where('user_id', Auth::id())
+                          ->firstOrFail();
+
+        $article->update([
+            'title' => $request->title,
+            'body'  => $request->body,
+            'date'  => $request->date,
+        ]);
+
+        return redirect()
+            ->route('articles.index')
+            ->with('success', 'Artículo actualizado correctamente.');
+    }
+
+
+    //  BORRAR — solo si pertenece al usuario
     public function destroy($id)
     {
-        // Buscar artículo
-        $article = Article::find($id);
+        $article = Article::where('id', $id)
+                          ->where('user_id', Auth::id())
+                          ->firstOrFail();
 
-        if (!$article) {
-            return redirect()
-                ->route('articles.index')
-                ->with('error', 'El artículo no existe.');
-        }
-
-        // Eliminar artículo
         $article->delete();
 
-        // Redirigir con mensaje de éxito
         return redirect()
             ->route('articles.index')
             ->with('success', 'Artículo borrado correctamente.');
     }
+
+
+    //  Vista de pruebas
     public function test()
     {
         $articles = Article::all();
